@@ -1,18 +1,14 @@
 # Multi-Disease Prediction from Symptoms
 
-An educational machine-learning notebook that compares classifiers for mapping
-binary symptom patterns to disease labels. The project is intended for learning
-and experimentation only.
+This project is a Jupyter notebook exploring how machine-learning classifiers
+can map symptom patterns to disease labels in a supplied dataset. It walks
+through preparing the data, comparing models, and trying a simple prediction
+demo.
 
-> **Medical safety:** This is not a medical device or diagnostic tool. Do not
-> use its predictions to diagnose, treat, or rule out a condition. The model has
-> not been clinically validated. For medical concerns, consult a qualified
-> healthcare professional.
+## What's in the notebook
 
-## What the notebook does
-
-[`ML.ipynb`](ML.ipynb) loads `Data/Training.csv`, cleans its feature names,
-removes constant symptom columns and exact duplicate records, and compares:
+[`ML.ipynb`](ML.ipynb) reads `Data/Training.csv`. It cleans the column names,
+removes constant symptom columns and duplicate rows, then compares six models:
 
 - Logistic Regression
 - K-Nearest Neighbors
@@ -21,54 +17,44 @@ removes constant symptom columns and exact duplicate records, and compares:
 - Bernoulli Naive Bayes
 - Linear Support Vector Machine
 
-The notebook uses a stratified 80/20 split of the unique records. Four-fold
-cross-validation on the development portion selects a model using the mean of
-three accuracy conditions: complete symptoms, and simulated omission of 25% or
-50% of present symptoms. It then evaluates each model on the hold-out portion.
-For that hold-out experiment, the notebook first simulates 30% omission of
-present symptoms and 2% random additions among absent symptoms, then measures
-performance on that set and on additional 25%/50% symptom-omission versions.
+The notebook splits the unique records into development and hold-out sets. It
+uses four-fold cross-validation on the development data to choose a model, then
+evaluates the models on the hold-out data. It also explores what happens when
+symptoms are missing or altered.
 
-These are controlled perturbations of a dataset, **not real-world clinical
-noise or independent clinical testing**. Scores from this structured dataset
-do not establish real patient accuracy or generalization.
+For these experiments, the notebook simulates omitting 25% or 50% of present
+symptoms. The hold-out experiment additionally simulates 30% omissions and
+randomly marks 2% of absent symptoms as present. These are artificial changes
+to the dataset, not observations from patients or evidence of real-world
+clinical performance.
 
-Finally, the selected model is retrained on all unique records for a notebook
-demo. `predict_top_three()` returns three labels and model scores. These scores
-are not calibrated probabilities and must not be interpreted as a person's
-chance of having a disease.
+After evaluation, the selected model is trained on all unique records for the
+demo. The `predict_top_three()` function returns three disease labels and
+model scores. Those scores are not calibrated probabilities.
 
-## Project contents
+## Project files
 
 ```text
 .
 ├── ML.ipynb
 ├── Data/
-│   ├── Training.csv                 # Used by ML.ipynb
-│   └── dataset.csv                 # Not loaded by ML.ipynb
+│   ├── Training.csv                 # Used by the notebook
+│   └── dataset.csv                 # Not used by the notebook
 └── MasterData/
-    ├── Symptom_severity.csv         # Not loaded by ML.ipynb
-    ├── symptom_Description.csv      # Not loaded by ML.ipynb
-    └── symptom_precaution.csv       # Not loaded by ML.ipynb
+    ├── Symptom_severity.csv         # Not used by the notebook
+    ├── symptom_Description.csv      # Not used by the notebook
+    └── symptom_precaution.csv       # Not used by the notebook
 ```
 
-Jupyter checkpoint folders and saved notebook outputs are excluded/cleared to
-avoid publishing redundant notebooks, stale results, or local runtime details.
-Run the notebook to regenerate its outputs.
+The notebook's saved outputs have been cleared. Run the cells to generate the
+tables and charts yourself. Jupyter checkpoint folders and common local
+development files are excluded by `.gitignore`.
 
-## Requirements
+## Getting started
 
-- Python 3
-- Jupyter Notebook or JupyterLab
-- pandas
-- NumPy
-- Matplotlib
-- scikit-learn
-
-## Run locally
-
-From the project directory, create and activate a virtual environment, then
-install the packages:
+You'll need Python 3, Jupyter, pandas, NumPy, Matplotlib, and scikit-learn.
+From the project folder, you can set up a virtual environment and install them
+with:
 
 ```powershell
 py -m venv .venv
@@ -78,44 +64,33 @@ python -m pip install jupyter pandas numpy matplotlib scikit-learn
 jupyter notebook ML.ipynb
 ```
 
-In Jupyter, use **Kernel → Restart Kernel and Run All Cells**. Keep the `Data`
-folder beside the notebook; the notebook reads `Data/Training.csv` using a
-relative path. The other CSV files are not used in the current notebook.
+In Jupyter, choose **Kernel → Restart Kernel and Run All Cells**. Keep the
+`Data` folder next to the notebook; it loads `Data/Training.csv` by a relative
+path. The other CSV files are included for reference but are not loaded by the
+current notebook.
 
-## Try a prediction
-
-After running all notebook cells, edit the example symptom list in the
-prediction section using symptom names shown by the notebook:
+To try the demo, edit the symptom list in the prediction section. Use symptom
+names printed by the notebook:
 
 ```python
 my_symptoms = ["itching", "skin_rash"]
 predict_top_three(my_symptoms)
 ```
 
-The function ignores unrecognized symptom names and requires at least one valid
-symptom. Its output is for demonstrating the model API only, not for making
-health decisions.
+Unrecognized names are skipped, and at least one valid symptom is needed to
+produce a result.
 
-## Data, attribution, and license
+## About the data and license
 
-The notebook's data files are included in this repository, but their upstream
-source, redistribution rights, and license have not been verified here. Confirm
-the source and terms for **each** dataset before publishing or redistributing
-it, and add any required attribution. Do not assume that a license for the
-notebook or code also covers the data.
+The source and reuse terms for the included CSV files have not been verified.
+Check the original source, license, and attribution requirements before
+redistributing the data. No license has been chosen for this project, so don't
+assume the code or datasets are licensed for reuse.
 
-No project license is currently declared. Add a `LICENSE` only after deciding
-which license is appropriate and confirming that you have the right to license
-the code and distribute the data.
+## Important: not for medical use
 
-## Before publishing
-
-- Verify data provenance, redistribution permission, and attribution.
-- Add the intended code license if appropriate; verify data terms separately.
-- Check that no secrets, private data, or local-only files are staged.
-- Review notebook outputs before committing; the checked-in notebook currently
-  has outputs cleared.
-
-The repository's `.gitignore` excludes Jupyter checkpoints, Python caches,
-virtual environments, local environment files, and common operating-system
-artifacts.
+This notebook is for education and experimentation only. It has not been
+clinically validated and is not designed or approved to diagnose, treat, or
+rule out disease. **Do not use it in clinical practice or in the medical
+industry, or rely on its predictions to make health decisions.** For medical
+concerns, speak with a qualified healthcare professional.
